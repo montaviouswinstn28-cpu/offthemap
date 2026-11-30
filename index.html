@@ -19,7 +19,7 @@ h1{font-size:clamp(3.2rem,11vw,7.5rem)}h1 span,h2 span{color:#d11a2a}h2{font-siz
 header p{color:#b9b9b9;font-size:1.15rem;margin:16px 0 28px}
 .hero{display:flex;justify-content:center;gap:14px;margin:44px auto 0;max-width:860px}.hero img{flex:1;min-width:0;background:#fff}
 .btn{display:inline-block;background:#d11a2a;color:#fff;padding:12px 24px;font-weight:700;text-transform:uppercase;font-size:.86rem;letter-spacing:.08em;text-decoration:none;text-align:center}
-section{padding:68px 0 0}.sub{color:#a8a8a8;margin:10px 0 28px}
+section{padding:68px 0 0;scroll-margin-top:40px}.sub{color:#a8a8a8;margin:10px 0 28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 22px}
 .card{display:flex;flex-direction:column;text-decoration:none}
 .pic{position:relative;background:#fff;display:block}.pic .main{width:100%}
@@ -39,11 +39,29 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 .card .btn{padding:9px 4px;font-size:.74rem}
 .pic .inset{width:34%;right:4px;bottom:4px}
 }
+/* color wheel */
+#colors{text-align:center}#colors .sub{margin-bottom:18px}
+#wheel{display:block;width:min(100%,320px);height:auto;margin:0 auto}
+.slice{cursor:pointer;outline:none}.slice path{stroke:#0b0b0b;stroke-width:3}
+.slice text{font:700 14px "Segoe UI",system-ui,Arial,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.slice.all circle{fill:#d11a2a}.slice.all text{fill:#fff}
+.slice[aria-pressed=true] path,.slice[aria-pressed=true] circle{stroke:#fff;stroke-width:4}
+.slice:focus-visible path,.slice:focus-visible circle{stroke:#ffd54a;stroke-width:4}
+[hidden]{display:none!important}
+/* phone menu stays on one line */
+@media (max-width:640px){nav .wrap{padding-top:10px;padding-bottom:10px;gap:4px}nav span a{margin-right:10px;font-size:.76rem;white-space:nowrap}section{scroll-margin-top:70px}}
+@media (max-width:420px){nav span a[href="policies.html"]{display:none}}
 </style></head><body>
-<nav><div class="wrap"><b>OFF THE MAP</b><span><a href="#allover">All-over</a><a href="#classics">Classics</a><a href="#info">Sizing &amp; shipping</a><a href="policies.html">Policies</a></span></div></nav>
+<nav><div class="wrap"><b>OFF THE MAP</b><span><a href="#colors">Colors</a><a href="#allover">All-over</a><a href="#classics">Classics</a><a href="#info">Sizing &amp; shipping</a><a href="policies.html">Policies</a></span></div></nav>
 <header><div class="wrap"><h1>Off The <span>Map</span></h1><p>Streetwear for places you can&#39;t find.</p><a class="btn" href="#allover">Shop hoodies</a>
 <div class="hero"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/all-over-print-recycled-unisex-hoodie-white-back-6b0d32f10e840.jpg?v=1796027132&width=700" alt="" width="700" height="700"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-maroon-back-6b0db576533ff.jpg?v=1796060543&width=700" alt="" width="700" height="700"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/all-over-print-recycled-unisex-hoodie-white-back-6b0d3143c683d.jpg?v=1796026702&width=700" alt="" width="700" height="700"></div></div></header>
 <main class="wrap">
+<section id="colors"><h2>Pick a <span>color</span></h2>
+<p class="sub" id="picked" aria-live="polite">Tap a color to see the classics in it.</p>
+<svg id="wheel" viewBox="0 0 320 320" role="group" aria-label="Color wheel">
+<g class="slice" role="button" tabindex="0" data-color="Black" aria-pressed="false" aria-label="Show Black hoodies"><path d="M160.0 4.0A156 156 0 0 1 282.0 62.7L202.2 126.3A54 54 0 0 0 160.0 106.0Z" fill="#17171a"/><text x="205.6" y="65.4" fill="#fff">Black</text></g><g class="slice" role="button" tabindex="0" data-color="Charcoal" aria-pressed="false" aria-label="Show Charcoal hoodies"><path d="M282.0 62.7A156 156 0 0 1 312.1 194.7L212.6 172.0A54 54 0 0 0 202.2 126.3Z" fill="#4a4a4f"/><text x="262.4" y="136.6" fill="#fff">Charcoal</text></g><g class="slice" role="button" tabindex="0" data-color="Navy" aria-pressed="false" aria-label="Show Navy hoodies"><path d="M312.1 194.7A156 156 0 0 1 227.7 300.6L183.4 208.7A54 54 0 0 0 212.6 172.0Z" fill="#232c47"/><text x="242.1" y="225.5" fill="#fff">Navy</text></g><g class="slice" role="button" tabindex="0" data-color="Maroon" aria-pressed="false" aria-label="Show Maroon hoodies"><path d="M227.7 300.6A156 156 0 0 1 92.3 300.6L136.6 208.7A54 54 0 0 0 183.4 208.7Z" fill="#7d2a45"/><text x="160.0" y="265.0" fill="#fff">Maroon</text></g><g class="slice" role="button" tabindex="0" data-color="Orange" aria-pressed="false" aria-label="Show Orange hoodies"><path d="M92.3 300.6A156 156 0 0 1 7.9 194.7L107.4 172.0A54 54 0 0 0 136.6 208.7Z" fill="#c26b2c"/><text x="77.9" y="225.5" fill="#111">Orange</text></g><g class="slice" role="button" tabindex="0" data-color="Khaki" aria-pressed="false" aria-label="Show Khaki hoodies"><path d="M7.9 194.7A156 156 0 0 1 38.0 62.7L117.8 126.3A54 54 0 0 0 107.4 172.0Z" fill="#c39a6b"/><text x="57.6" y="136.6" fill="#111">Khaki</text></g><g class="slice" role="button" tabindex="0" data-color="Bone" aria-pressed="false" aria-label="Show Bone hoodies"><path d="M38.0 62.7A156 156 0 0 1 160.0 4.0L160.0 106.0A54 54 0 0 0 117.8 126.3Z" fill="#ede2cb"/><text x="114.4" y="65.4" fill="#111">Bone</text></g>
+<g class="slice all" role="button" tabindex="0" data-color="" aria-pressed="true" aria-label="Show all hoodies"><circle cx="160" cy="160" r="48"/><text x="160" y="160">ALL</text></g>
+</svg></section>
 <section id="allover"><h2>All-over <span>prints</span></h2>
 <p class="sub">$70 &middot; recycled polyester blend.</p>
 <div class="grid">
@@ -217,4 +235,26 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 </div></section>
 </main>
 <footer>&copy; 2026 Off The Map<br><a href="policies.html">Shop policies</a><a href="https://wca8rf-0d.myshopify.com/pages/contact" target="_blank" rel="noopener">Contact</a></footer>
+<script>
+(function(){
+  var cards=document.querySelectorAll('#classics .card'),slices=document.querySelectorAll('#wheel .slice');
+  var allover=document.getElementById('allover'),note=document.getElementById('picked');
+  function pick(color){
+    var shown=0;
+    cards.forEach(function(card){
+      var match=!color||card.querySelector('.meta').textContent.indexOf(color)===0;
+      card.hidden=!match;if(match)shown++;
+    });
+    allover.hidden=!!color;
+    slices.forEach(function(s){s.setAttribute('aria-pressed',String(s.dataset.color===color))});
+    note.textContent=color?color+': '+shown+(shown===1?' hoodie':' hoodies')+'. Tap ALL to see everything.':'Tap a color to see the classics in it.';
+    if(color)document.getElementById('classics').scrollIntoView({behavior:'smooth'});
+  }
+  slices.forEach(function(s){
+    s.addEventListener('click',function(){pick(s.dataset.color)});
+    s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(s.dataset.color)}});
+  });
+  document.querySelectorAll('a[href="#allover"]').forEach(function(a){a.addEventListener('click',function(){pick('')})});
+})();
+</script>
 </body></html>
