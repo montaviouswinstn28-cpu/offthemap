@@ -9,54 +9,95 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Brand","name":"Off The Map","alternateName":"OTMC","url":"https://montaviouswinstn28-cpu.github.io/offthemap/","logo":"https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b171995b6819.jpg?v=1796676023&width=1200","description":"Streetwear hoodies, made to order."}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M16 3l4 13-4 13-4-13z' fill='%23d11a2a'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{background:#0b0b0b;color:#f4f4f4;font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#0b0b0b;color:#f4f4f4;font:16px/1.55 "Segoe UI",system-ui,Arial,sans-serif;overflow-x:hidden}
 a{color:inherit}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;z-index:5;background:#0b0b0bf2;border-bottom:1px solid #262626}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 20px;padding-top:14px;padding-bottom:14px}
-nav b{letter-spacing:.22em;font-size:.95rem}nav span a{color:#b9b9b9;text-decoration:none;margin-right:20px;font-size:.92rem}nav span a:last-child{margin:0}nav a:hover{color:#fff}
-header{padding:72px 0 56px;text-align:center;border-bottom:1px solid #262626}
 h1,h2{font-family:Impact,"Arial Black",sans-serif;text-transform:uppercase;font-weight:400;line-height:1}
-h1{font-size:clamp(3.2rem,11vw,7.5rem)}h1 span,h2 span{color:#d11a2a}h2{font-size:clamp(1.9rem,5vw,2.6rem)}
-header p{color:#b9b9b9;font-size:1.15rem;margin:16px 0 28px}
-.hero{display:flex;justify-content:center;gap:14px;margin:44px auto 0;max-width:860px}.hero a{flex:1;min-width:0}.hero img{width:100%;background:#fff}
-.btn{display:inline-block;background:#d11a2a;color:#fff;padding:12px 24px;font-weight:700;text-transform:uppercase;font-size:.86rem;letter-spacing:.08em;text-decoration:none;text-align:center}
-section{padding:68px 0 0;scroll-margin-top:40px}.sub{color:#a8a8a8;margin:10px 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:34px 22px}
-.card{display:flex;flex-direction:column;text-decoration:none}
-.pic{position:relative;background:#fff;display:block}.pic .main{width:100%}
-.pic .inset{position:absolute;right:8px;bottom:8px;width:30%;background:#fff;border:1px solid #ddd}
-.row{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:1.05rem}.price{font-weight:700}
-.meta{color:#9a9a9a;font-size:.88rem;margin:2px 0 12px;flex:1}
-.card:hover .btn{background:#f4f4f4;color:#0b0b0b}
+h1 span,h2 span{color:#d11a2a}
+.skip{position:absolute;left:-999px;top:0;background:#d11a2a;color:#fff;padding:10px 14px;z-index:99}.skip:focus{left:8px;top:8px}
+/* announcement bar */
+.ann{background:#d11a2a;color:#fff;font-size:.82rem;font-weight:600;letter-spacing:.04em}
+.ann .wrap{display:flex;justify-content:center;gap:10px;align-items:center;min-height:36px;padding-top:6px;padding-bottom:6px;text-align:center;flex-wrap:wrap}
+.ann .sep{opacity:.7}
+/* sticky header */
+.top{position:sticky;top:0;z-index:10;background:#0b0b0bf5;border-bottom:1px solid #262626;backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Impact,"Arial Black",sans-serif;font-size:1.25rem;letter-spacing:.12em;text-decoration:none;min-height:44px;white-space:nowrap}
+.mark{width:14px;height:22px;background:#d11a2a;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:#c8c8c8;text-decoration:none;font-size:.92rem;font-weight:600;padding:0 12px;min-height:44px;display:flex;align-items:center;white-space:nowrap;border-bottom:2px solid transparent}
+.top nav a:hover{color:#fff;border-bottom-color:#d11a2a}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+/* hero */
+.hero{background:linear-gradient(180deg,#141414,#0b0b0b);border-bottom:1px solid #262626}
+.herogrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:48px}
+.eyebrow{color:#d11a2a;font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin-bottom:12px}
+h1{font-size:clamp(3.2rem,9vw,6.6rem)}
+.tag{color:#b9b9b9;font-size:1.2rem;margin:16px 0 26px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.heroimgs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.heroimgs a{display:block;background:#f1f1f1;border-radius:6px;overflow:hidden}.heroimgs img{width:100%;aspect-ratio:1;object-fit:contain}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;background:#d11a2a;color:#fff;min-height:44px;padding:0 20px;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.08em;text-decoration:none;text-align:center;border:2px solid #d11a2a;border-radius:4px;transition:background .15s,color .15s}
+.btn:hover{background:#f4f4f4;color:#0b0b0b;border-color:#f4f4f4}
+.btn.big{display:inline-flex;min-height:50px;padding:0 28px;font-size:.9rem}
+.btn.ghost{background:transparent;border-color:#f4f4f4}.btn.ghost:hover{background:#f4f4f4;color:#0b0b0b}
+/* trust strip */
+.trust{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;border-bottom:1px solid #262626;max-width:none}
+.trust li{padding:18px 20px;border-right:1px solid #262626;display:flex;flex-direction:column;gap:2px}.trust li:last-child{border-right:0}
+.trust b{font-size:.95rem}.trust b:before{content:"\2713\00a0";color:#d11a2a}.trust span{color:#a8a8a8;font-size:.85rem;line-height:1.35}
+.trust{max-width:1180px;margin:0 auto;padding:0 20px}
+/* sections */
+section{padding:56px 0 0;scroll-margin-top:130px}
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid #262626;padding-bottom:10px;position:relative}
+.shead:after{content:"";position:absolute;left:0;bottom:-2px;width:72px;height:2px;background:#d11a2a}
+h2{font-size:clamp(1.9rem,5vw,2.6rem)}
+.count{color:#a8a8a8;font-size:.9rem;font-weight:600;white-space:nowrap}
+.sub{color:#a8a8a8;margin:14px 0 24px;max-width:780px;font-size:.95rem}
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px}
+.card{display:flex;flex-direction:column;background:#141414;border:1px solid #262626;border-radius:8px;overflow:hidden;transition:border-color .15s,transform .15s,box-shadow .15s}
+.card:hover{border-color:#5a5a5a;transform:translateY(-2px);box-shadow:0 8px 22px #0009}
+.pic{position:relative;display:block;background:#f1f1f1;aspect-ratio:1;overflow:hidden}
+.pic .main{width:100%;height:100%;object-fit:contain;transition:transform .25s}.card:hover .pic .main{transform:scale(1.03)}
+.pic .inset{position:absolute;right:8px;bottom:8px;width:28%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid #d6d6d6;border-radius:4px}
+.info{padding:12px 14px 0;flex:1;display:flex;flex-direction:column;gap:2px}
+.ttl{font-size:1rem;font-weight:600;line-height:1.3;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ttl a{text-decoration:none}.ttl a:hover{text-decoration:underline}
+.price{font-size:1.25rem;font-weight:700;margin-top:4px}
+.meta{color:#a8a8a8;font-size:.82rem;line-height:1.4;margin-bottom:12px}
+.card .btn{margin:0 14px 14px}
+.pair{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;border-top:1px solid #262626;color:#d8d8d8;font-size:.85rem;font-weight:600;text-decoration:none;background:#101010}
+.pair:hover{color:#fff;background:#1c1c1c}
+/* sizing */
+.sizes{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:24px}
+.sizes table{border-collapse:collapse;min-width:260px;background:#141414;border:1px solid #262626}
+.sizes caption{text-align:left;color:#a8a8a8;font-size:.85rem;padding-bottom:8px;caption-side:top}
+.sizes th,.sizes td{padding:10px 16px;border-bottom:1px solid #262626;text-align:left;font-size:.95rem}.sizes thead th{background:#1c1c1c;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#b9b9b9}.sizes tbody th{font-weight:600}
+.fine2{color:#b9b9b9;max-width:420px;align-self:center}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:26px}
 .facts div{border-top:3px solid #d11a2a;background:#141414;padding:18px}.facts h3{font-size:1rem;margin-bottom:6px}.facts p{color:#b9b9b9;font-size:.93rem}
-footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align:center;color:#8c8c8c;font-size:.9rem}footer a{margin:0 10px}
-/* phone sizing: two hoodies across so there is less scrolling */
-@media (max-width:640px){
-.wrap{padding:0 12px}header{padding:34px 0 28px}header p{margin:10px 0 18px}.hero{margin-top:24px;gap:6px}section{padding-top:40px}.sub{margin:8px 0 18px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
-.row{flex-direction:column;gap:0;margin-top:8px;font-size:.9rem;line-height:1.35}
-.meta{font-size:.74rem;line-height:1.4;margin:2px 0 8px}
-.card .btn{padding:9px 4px;font-size:.74rem}
-.pic .inset{width:34%;right:4px;bottom:4px}
-}
+/* footer */
+footer{margin-top:72px;border-top:1px solid #262626;background:#080808;padding:44px 0 28px;color:#a8a8a8;font-size:.92rem}
+.fcols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.logo2{font-family:Impact,"Arial Black",sans-serif;font-weight:400;letter-spacing:.12em;font-size:1.2rem;color:#f4f4f4;display:block;margin-bottom:10px}
+footer h4{color:#f4f4f4;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+footer .fcols a{display:flex;align-items:center;min-height:44px;color:#b9b9b9;text-decoration:none}footer .fcols a:hover{color:#fff;text-decoration:underline}
+.legal{border-top:1px solid #262626;margin-top:28px;padding-top:18px;font-size:.82rem}
 /* color wheel */
-#colors{text-align:center}#colors .sub{margin-bottom:18px}
+#colors{text-align:center}#colors .shead{text-align:left}#colors .sub{margin:14px auto 18px}
 #wheel{display:block;width:min(100%,320px);height:auto;margin:0 auto}
 .slice{cursor:pointer;outline:none}.slice path{stroke:#0b0b0b;stroke-width:3}
 .slice text{font:700 14px "Segoe UI",system-ui,Arial,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .slice.all circle{fill:#d11a2a}.slice.all text{fill:#fff}
 .slice[aria-pressed=true] path,.slice[aria-pressed=true] circle{stroke:#fff;stroke-width:4}
 .slice:focus-visible path,.slice:focus-visible circle{stroke:#ffd54a;stroke-width:4}
-
 /* recolor studio */
-#studio{text-align:center}
+#studio{text-align:center}#studio .shead{text-align:left}#studio .sub{margin:14px auto 18px}
 #studio .stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto 16px}
 #studio canvas{width:100%;height:auto;background:#dcdce0;border-radius:10px;display:block}
 #studio .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
-#studio .tabs button{font:700 .85rem Impact,"Segoe UI",sans-serif;letter-spacing:.04em;background:#1a1a1a;color:#fff;border:2px solid #333;border-radius:999px;padding:7px 13px;cursor:pointer}
+#studio .tabs button{font:700 .85rem Impact,"Segoe UI",sans-serif;letter-spacing:.04em;background:#1a1a1a;color:#fff;border:2px solid #333;border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
 #studio .tabs button[aria-pressed=true]{background:#d11a2a;border-color:#d11a2a}
 #ring{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto 10px}
 #ring button{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;border:3px solid #0b0b0b;cursor:pointer;transform:translate(-50%,-50%);padding:0}
@@ -66,59 +107,77 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 #ring button.na::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:linear-gradient(135deg,transparent 45%,#fff 45%,#fff 55%,transparent 55%)}
 #studio .cnote{font-size:.85rem;color:#ffd0d4;max-width:520px;margin:4px auto 6px;min-height:1.2em}
 #ring .mid{position:absolute;inset:30%;display:flex;align-items:center;justify-content:center;font:700 1.05rem Impact,"Segoe UI",sans-serif;letter-spacing:.05em;color:#fff;text-align:center}
-#studio .fine{font-size:.82rem;opacity:.7;max-width:520px;margin:6px auto 0}
+#studio .fine{font-size:.82rem;opacity:.7;max-width:520px;margin:6px auto 12px}
+#studio #shopit{display:inline-flex}
 @media (max-width:520px){#studio .stage{grid-template-columns:1fr}}
 [hidden]{display:none!important}
-/* phone menu stays on one line */
-@media (max-width:640px){nav .wrap{padding-top:10px;padding-bottom:10px;gap:4px}nav span a{margin-right:10px;font-size:.76rem;white-space:nowrap}section{scroll-margin-top:70px}}
-@media (max-width:420px){nav span a[href="policies.html"]{display:none}}
-@media (max-width:340px){nav span a{margin-right:6px;font-size:.7rem}}
-.skip{position:absolute;left:-999px;top:0;background:#d11a2a;color:#fff;padding:10px 14px;z-index:99}.skip:focus{left:8px;top:8px}.notice{max-width:640px;margin:14px auto 0;font-size:.88rem;opacity:.8}.trust{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin:18px auto 0;padding:0;list-style:none;font-size:.85rem;opacity:.85}.trust li:before{content:"\2713 ";color:#d11a2a}
-</style></head><body><a class="skip" href="#new">Skip to hoodies</a>
-<nav><div class="wrap"><b>OFF THE MAP</b><span><a href="#colors">Colors</a><a href="#classics">Classics</a><a href="#tees">T-shirts</a><a href="#crewnecks">Crewnecks</a><a href="#info">Sizing &amp; shipping</a><a href="policies.html">Policies</a></span></div></nav>
-<header><div class="wrap"><h1>Off The <span>Map</span></h1><p>Streetwear for places you can&#39;t find.</p><a class="btn" href="#new">Shop hoodies</a>
-<p class="notice">Checkout is secure and runs through our payment store, Hearth &amp; Ledger. Your receipt will carry that name.</p><ul class="trust"><li>Printed and shipped by Printful</li><li>Secure Shopify checkout</li><li>30-day replacement for defective or damaged items</li></ul>
-<div class="hero"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b171995b6819.jpg?v=1796676023&width=700" alt="OTMC Santa Christmas hoodie" width="700" height="700"></a><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-bone-front-6b17215987f92.jpg?v=1796678010&width=700" alt="OTMC Mrs. Claus Christmas hoodie" width="700" height="700"></a></div></div></header>
+/* tablet */
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.fcols{grid-template-columns:1fr 1fr}.trust{grid-template-columns:1fr 1fr}.trust li:nth-child(2){border-right:0}.trust li:nth-child(-n+2){border-bottom:1px solid #262626}}
+@media (max-width:820px){.herogrid{grid-template-columns:1fr;gap:28px;padding-top:32px;padding-bottom:32px}.heroimgs{max-width:460px}}
+/* phone: two products across, header on two rows */
+@media (max-width:640px){
+.wrap,.trust{padding-left:12px;padding-right:12px}
+.ann{font-size:.74rem}
+.bar{flex-direction:column;align-items:stretch;gap:0;min-height:0;padding-top:4px}
+.logo{font-size:1.1rem;justify-content:center}
+.top nav{margin:0 -12px;padding:0 6px;border-top:1px solid #1d1d1d}
+.top nav a{font-size:.86rem;padding:0 11px}
+section{padding-top:40px;scroll-margin-top:110px}
+.sub{font-size:.88rem;margin:10px 0 18px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.info{padding:10px 10px 0}.ttl{font-size:.88rem}.price{font-size:1.1rem}.meta{font-size:.74rem;margin-bottom:10px}
+.card .btn{margin:0 10px 10px;padding:0 6px;font-size:.76rem;letter-spacing:.05em}
+.pair{padding:0 10px;font-size:.76rem}
+.pic .inset{width:30%;right:5px;bottom:5px}
+.tag{font-size:1.05rem;margin:12px 0 20px}
+.ctas .btn.big{flex:1;padding:0 12px;font-size:.8rem}
+.trust li{padding:14px 12px}.trust b{font-size:.85rem}.trust span{font-size:.76rem}
+.sizes table{width:100%}
+.fcols{grid-template-columns:1fr 1fr;gap:20px}.fbrand{grid-column:1/-1}
+}
+@media (max-width:340px){.ttl{font-size:.82rem}.card .btn{font-size:.7rem}}
+
+</style></head><body>
+<a class="skip" href="#new">Skip to hoodies</a>
+<div class="ann"><div class="wrap"><span>Made to order</span><span class="sep" aria-hidden="true">&bull;</span><span>Printed and shipped by Printful</span></div></div>
+<header class="top"><div class="wrap bar"><a class="logo" href="#top" aria-label="Off The Map, home"><span class="mark" aria-hidden="true"></span>OFF THE MAP</a><nav aria-label="Main"><a href="#new">Hoodies</a><a href="#sweatpants">Sweatpants</a><a href="#tees">T-shirts</a><a href="#crewnecks">Crewnecks</a><a href="#colors">Colors</a><a href="#info">Sizing &amp; shipping</a><a href="policies.html">Policies</a></nav></div></header>
+<div id="top"></div>
+<div class="hero"><div class="wrap herogrid"><div class="herotxt"><p class="eyebrow">Streetwear &middot; Memphis</p><h1>Off The <span>Map</span></h1><p class="tag">Streetwear for places you can&#39;t find.</p><div class="ctas"><a class="btn big" href="#new">Shop hoodies</a><a class="btn ghost big" href="#sweatpants">Shop sweatpants</a></div></div><div class="heroimgs"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b171995b6819.jpg?v=1796676023&width=700" alt="OTMC Santa Christmas hoodie" width="700" height="700" fetchpriority="high"></a><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie" target="_blank" rel="noopener"><img src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-bone-front-6b17215987f92.jpg?v=1796678010&width=700" alt="OTMC Mrs. Claus Christmas hoodie" width="700" height="700"></a></div></div></div>
+<ul class="trust wrap"><li><b>Made to order</b><span>Printed after you order</span></li><li><b>Printful</b><span>Printed and shipped by Printful</span></li><li><b>Secure checkout</b><span>Through Shopify, our store Hearth &amp; Ledger</span></li><li><b>30-day replacement</b><span>For defective or damaged items</span></li></ul>
 <main class="wrap">
-<section id="new"><h2>New <span>drops</span></h2>
-<p class="sub">Our seven newest hoodies. Price depends on size and is shown on each product page.</p>
+<section id="new"><div class="shead"><h2>New <span>drops</span></h2><span class="count">6 items</span></div>
+<p class="sub">Our newest hoodies. Price depends on size and is shown on each product page.</p>
 <div class="grid">
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b21182aae8a0.jpg?v=1797331014&width=700" alt="Front of the Off The Map Gamer Hoodie in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b21182aaf0ab.jpg?v=1797331014&width=300" alt="Back of the Off The Map Gamer Hoodie in black with graffiti headphones, controller and desk, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Off The Map Gamer</b><span class="price">$64.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-black" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b1c6cf470985.jpg?v=1797025050&width=700" alt="Front of the Rose &amp; Thorn hoodie in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b1c6cf4721d9.jpg?v=1797025050&width=300" alt="Back of the Rose &amp; Thorn hoodie in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Rose &amp; Thorn</b><span class="price">$64.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-white" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-white-front-6b1c6c9bda47b.jpg?v=1797024964&width=700" alt="Front of the Rose &amp; Thorn hoodie in white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-white-back-6b1c6c9bdabd3.jpg?v=1797024964&width=300" alt="Back of the Rose &amp; Thorn hoodie in white, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Rose &amp; Thorn</b><span class="price">$64.99</span></span>
-  <span class="meta">White &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b171995b6819.jpg?v=1796676023&width=700" alt="Front of the OTMC Santa Christmas hoodie on a model, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b171995b8887.jpg?v=1796676023&width=700" alt="Back of the OTMC Santa Christmas hoodie" width="700" height="700" loading="lazy"></span>
-  <span class="row"><b>OTMC Santa Christmas</b><span class="price">From $59.50</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-bone-front-6b17215987f92.jpg?v=1796678010&width=700" alt="Front of the OTMC Mrs. Claus Christmas hoodie on a model, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-bone-back-6b172159888f7.jpg?v=1796678009&width=700" alt="Back of the OTMC Mrs. Claus Christmas hoodie" width="700" height="700" loading="lazy"></span>
-  <span class="row"><b>OTMC Mrs. Claus Christmas</b><span class="price">From $59.50</span></span>
-  <span class="meta">Bone &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b1713349e82c.jpg?v=1796674395&width=700" alt="Front of the OTMC Character hoodie on a model, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b1713349f29b.jpg?v=1796674395&width=700" alt="Back of the OTMC Character hoodie" width="700" height="700" loading="lazy"></span>
-  <span class="row"><b>OTMC Character</b><span class="price">From $59.50</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b21182aae8a0.jpg?v=1797331014&width=700" alt="Front of the Off The Map Gamer Hoodie in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b21182aaf0ab.jpg?v=1797331014&width=300" alt="Back of the Off The Map Gamer Hoodie in black with graffiti headphones, controller and desk, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-hoodie" target="_blank" rel="noopener">Off The Map Gamer</a></h3><p class="price">$64.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-hoodie" target="_blank" rel="noopener" aria-label="Shop now: Off The Map Gamer">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-black" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b1c6cf470985.jpg?v=1797025050&width=700" alt="Front of the Rose &amp; Thorn hoodie in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b1c6cf4721d9.jpg?v=1797025050&width=300" alt="Back of the Rose &amp; Thorn hoodie in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-black" target="_blank" rel="noopener">Rose &amp; Thorn</a></h3><p class="price">$64.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-black" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-black" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-white" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-white-front-6b1c6c9bda47b.jpg?v=1797024964&width=700" alt="Front of the Rose &amp; Thorn hoodie in white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-white-back-6b1c6c9bdabd3.jpg?v=1797024964&width=300" alt="Back of the Rose &amp; Thorn hoodie in white, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-white" target="_blank" rel="noopener">Rose &amp; Thorn</a></h3><p class="price">$64.99</p><p class="meta">White &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-white" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-white" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b171995b6819.jpg?v=1796676023&width=700" alt="Front of the OTMC Santa Christmas hoodie on a model, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b171995b8887.jpg?v=1796676023&width=700" alt="Back of the OTMC Santa Christmas hoodie" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener">OTMC Santa Christmas</a></h3><p class="price">From $59.50</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener" aria-label="Shop now: OTMC Santa Christmas">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-bone-front-6b17215987f92.jpg?v=1796678010&width=700" alt="Front of the OTMC Mrs. Claus Christmas hoodie on a model, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-bone-back-6b172159888f7.jpg?v=1796678009&width=700" alt="Back of the OTMC Mrs. Claus Christmas hoodie" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie" target="_blank" rel="noopener">OTMC Mrs. Claus Christmas</a></h3><p class="price">From $59.50</p><p class="meta">Bone &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie" target="_blank" rel="noopener" aria-label="Shop now: OTMC Mrs. Claus Christmas">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b1713349e82c.jpg?v=1796674395&width=700" alt="Front of the OTMC Character hoodie on a model, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b1713349f29b.jpg?v=1796674395&width=700" alt="Back of the OTMC Character hoodie" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-hoodie" target="_blank" rel="noopener">OTMC Character</a></h3><p class="price">From $59.50</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-hoodie" target="_blank" rel="noopener" aria-label="Shop now: OTMC Character">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
 </div></section>
 <section id="colors"><h2>Pick a <span>color</span></h2>
 <p class="sub" id="picked" aria-live="polite">Tap a color to see the classics in it.</p>
@@ -134,157 +193,199 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 <p class="cnote" id="cnote" aria-live="polite" hidden></p>
 <p class="fine">Color preview only. The design, logo and print never change, only the hoodie. Check each hoodie's page for the colors it is sold in.</p>
 <a class="btn" id="shopit" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener">Shop this design</a></section>
-<section id="classics"><h2>The <span>classics</span></h2>
+<section id="classics"><div class="shead"><h2>The <span>classics</span></h2><span class="count">3 items</span></div>
 <p class="sub">Starting at $55 for sizes up to L, $65 for XL and up (a few start at $59.50) &middot; cotton blend with the design on the back. These run small, so order one size up.</p>
 <div class="grid">
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b1082e40c90f.jpg?v=1796244206&width=700" alt="Back of the Lost On Purpose hoodie, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b1082e40a9d1.jpg?v=1796244206&width=700" alt="Front of the Lost On Purpose hoodie" width="700" height="700" loading="lazy"></span>
-  <span class="row"><b>Lost On Purpose</b><span class="price">From $59.50</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" data-card="33" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-back-6b1e0a8edd298.jpg?v=1797130953&width=700" alt="Back of the LEO Memphis hoodie, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-front-6b1e0a8edcd79.jpg?v=1797130953&width=700" alt="Front of the LEO Memphis hoodie" width="700" height="700" loading="lazy"></span>
-  <span class="row"><b>LEO Memphis</b><span class="price">From $55</span></span>
-  <span class="meta">6 colors &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" data-card="34" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-hoodie" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-back-6b25020195b8c.jpg?v=1797587465&width=700" alt="Back of the Baton Rouge hoodie, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-front-6b250201951c1.jpg?v=1797587465&width=700" alt="Front of the Baton Rouge hoodie" width="700" height="700" loading="lazy"></span>
-  <span class="row"><b>Baton Rouge</b><span class="price">From $55</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-back-6b1082e40c90f.jpg?v=1796244206&width=700" alt="Back of the Lost On Purpose hoodie, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b1082e40a9d1.jpg?v=1796244206&width=700" alt="Front of the Lost On Purpose hoodie" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-hoodie" target="_blank" rel="noopener">Lost On Purpose</a></h3><p class="price">From $59.50</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-hoodie" target="_blank" rel="noopener" aria-label="Shop now: Lost On Purpose">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card" data-card="33">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-back-6b1e0a8edd298.jpg?v=1797130953&width=700" alt="Back of the LEO Memphis hoodie, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-front-6b1e0a8edcd79.jpg?v=1797130953&width=700" alt="Front of the LEO Memphis hoodie" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-hoodie" target="_blank" rel="noopener">LEO Memphis</a></h3><p class="price">From $55</p><p class="meta">6 colors &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-hoodie" target="_blank" rel="noopener" aria-label="Shop now: LEO Memphis">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
+<article class="card" data-card="34">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-hoodie" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-back-6b25020195b8c.jpg?v=1797587465&width=700" alt="Back of the Baton Rouge hoodie, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-heavy-blend-hoodie-black-front-6b250201951c1.jpg?v=1797587465&width=700" alt="Front of the Baton Rouge hoodie" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-hoodie" target="_blank" rel="noopener">Baton Rouge</a></h3><p class="price">From $55</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-hoodie" target="_blank" rel="noopener" aria-label="Shop now: Baton Rouge">Shop now</a><a class="pair" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-sweatpants" target="_blank" rel="noopener">Matching sweatpants <span aria-hidden="true">&rsaquo;</span></a>
+</article>
 </div></section>
-<section id="tees"><h2>The <span>T-shirts</span></h2>
-<p class="sub">Ten T-shirts, $34.99 each in every size from S to 4XL &middot; the same designs as the hoodies, printed on the front and back. Made to order, with delivery time and shipping shown at checkout.</p>
+<section id="sweatpants"><div class="shead"><h2>Sweat<span>pants</span></h2><span class="count">9 items</span></div>
+<p class="sub">$54.99 each in sizes XS to 2XL &middot; one pair for each hoodie design. Made to order, with delivery time and shipping shown at checkout.</p>
 <div class="grid">
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243e4a3408f.jpg?v=1797537365&width=700" alt="Front of the Off The Map Gamer T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243e4a35bb3.jpg?v=1797537365&width=300" alt="Back of the Off The Map Gamer T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Off The Map Gamer</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-black" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243d12daafe.jpg?v=1797537052&width=700" alt="Front of the Rose &amp; Thorn T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243d12db5db.jpg?v=1797537052&width=300" alt="Back of the Rose &amp; Thorn T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Rose &amp; Thorn</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-white" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-white-front-6b243cd80a558.jpg?v=1797536993&width=700" alt="Front of the Rose &amp; Thorn T-shirt in white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-white-back-6b243cd80ae51.jpg?v=1797536993&width=300" alt="Back of the Rose &amp; Thorn T-shirt in white, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Rose &amp; Thorn</b><span class="price">$34.99</span></span>
-  <span class="meta">White &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243c1e1c95d.jpg?v=1797536809&width=700" alt="Front of the Aye Mane Floral T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243c1e1d064.jpg?v=1797536809&width=300" alt="Back of the Aye Mane Floral T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Aye Mane Floral</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243cb0e229a.jpg?v=1797536956&width=700" alt="Front of the LEO Memphis T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243cb0e3dda.jpg?v=1797536956&width=300" alt="Back of the LEO Memphis T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>LEO Memphis</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243c8374bd2.jpg?v=1797536931&width=700" alt="Front of the Baton Rouge T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243c8375451.jpg?v=1797536931&width=300" alt="Back of the Baton Rouge T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Baton Rouge</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243de0591d1.jpg?v=1797537263&width=700" alt="Front of the OTMC Character T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243de059f40.jpg?v=1797537263&width=300" alt="Back of the OTMC Character T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>OTMC Character</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243e14d6236.jpg?v=1797537333&width=700" alt="Front of the Lost On Purpose T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243e14d7bac.jpg?v=1797537333&width=300" alt="Back of the Lost On Purpose T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Lost On Purpose</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243dacef2a0.jpg?v=1797537220&width=700" alt="Front of the OTMC Santa Christmas T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243dacf0d23.jpg?v=1797537220&width=300" alt="Back of the OTMC Santa Christmas T-shirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>OTMC Santa Christmas</b><span class="price">$34.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 4XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-t-shirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-vintage-white-front-6b243d49c4c8c.jpg?v=1797537125&width=700" alt="Front of the OTMC Mrs. Claus Christmas T-shirt in vintage white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-vintage-white-back-6b243d49c533d.jpg?v=1797537125&width=300" alt="Back of the OTMC Mrs. Claus Christmas T-shirt in vintage white, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>OTMC Mrs. Claus Christmas</b><span class="price">$34.99</span></span>
-  <span class="meta">Vintage white &middot; Sizes S to 4XL (XL sold out)</span>
-  <span class="btn">Choose size</span>
-</a>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b2522fd96806.jpg?v=1797595908&width=700" alt="Front of the Off The Map Lost On Purpose Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-sweatpants" target="_blank" rel="noopener">Lost On Purpose Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: Lost On Purpose Sweatpants">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b2523b2eada7.jpg?v=1797596091&width=700" alt="Front of the Off The Map OTMC Character Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-sweatpants" target="_blank" rel="noopener">OTMC Character Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: OTMC Character Sweatpants">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b25238b2166e.jpg?v=1797596050&width=700" alt="Front of the Off The Map OTMC Santa Christmas Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-sweatpants" target="_blank" rel="noopener">OTMC Santa Christmas Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: OTMC Santa Christmas Sweatpants">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-white-front-6b2523608571e.jpg?v=1797596007&width=700" alt="Front of the Off The Map OTMC Mrs. Claus Christmas Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-sweatpants" target="_blank" rel="noopener">OTMC Mrs. Claus Christmas Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">White &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: OTMC Mrs. Claus Christmas Sweatpants">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-black" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b25232dab6ea.jpg?v=1797595957&width=700" alt="Front of the Off The Map Rose &amp; Thorn Sweatpants (Black), computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-black" target="_blank" rel="noopener">Rose &amp; Thorn Sweatpants (Black)</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-black" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn Sweatpants (Black)">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-white" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-white-front-6b2523190c32e.jpg?v=1797595947&width=700" alt="Front of the Off The Map Rose &amp; Thorn Sweatpants (White), computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-white" target="_blank" rel="noopener">Rose &amp; Thorn Sweatpants (White)</a></h3><p class="price">$54.99</p><p class="meta">White &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-sweatpants-white" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn Sweatpants (White)">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b25238c45096.jpg?v=1797596058&width=700" alt="Front of the Off The Map LEO Memphis Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-sweatpants" target="_blank" rel="noopener">LEO Memphis Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: LEO Memphis Sweatpants">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b2523cd9ae17.jpg?v=1797596117&width=700" alt="Front of the Off The Map Baton Rouge Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-sweatpants" target="_blank" rel="noopener">Baton Rouge Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: Baton Rouge Sweatpants">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-sweatpants" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b25241bbd5bf.jpg?v=1797596202&width=700" alt="Front of the Off The Map Gamer Sweatpants, computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-sweatpants" target="_blank" rel="noopener">Gamer Sweatpants</a></h3><p class="price">$54.99</p><p class="meta">Black &middot; Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-sweatpants" target="_blank" rel="noopener" aria-label="Shop now: Gamer Sweatpants">Shop now</a>
+</article>
 </div></section>
-<section id="crewnecks"><h2>The <span>Crewnecks</span></h2>
-<p class="sub">Ten crewneck sweatshirts, $49.99 each in every size from S to 3XL &middot; the same designs as the hoodies, printed on the front and back, no hood. Made to order, with delivery time and shipping shown at checkout.</p>
+<section id="mg"><div class="shead"><h2>MG <span>Collection</span></h2><span class="count">2 items</span></div>
+<p class="sub">A hoodie and sweatpants set in blue &middot; $64.99 for the hoodie, $54.99 for the sweatpants. Made to order.</p>
 <div class="grid">
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243e6454eab.jpg?v=1797537390&width=700" alt="Front of the Off The Map Gamer crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243e6453794.jpg?v=1797537389&width=300" alt="Back of the Off The Map Gamer crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Off The Map Gamer</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-black" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243d31ea750.jpg?v=1797537083&width=700" alt="Front of the Rose &amp; Thorn crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243d31e70b9.jpg?v=1797537083&width=300" alt="Back of the Rose &amp; Thorn crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Rose &amp; Thorn</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-white" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-white-front-6b243ceb40b6c.jpg?v=1797537014&width=700" alt="Front of the Rose &amp; Thorn crewneck sweatshirt in white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-white-back-6b243ceb3d4f0.jpg?v=1797537014&width=300" alt="Back of the Rose &amp; Thorn crewneck sweatshirt in white, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Rose &amp; Thorn</b><span class="price">$49.99</span></span>
-  <span class="meta">White &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243c5f811f2.jpg?v=1797536873&width=700" alt="Front of the Aye Mane Floral crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243c5f7ffcb.jpg?v=1797536873&width=300" alt="Back of the Aye Mane Floral crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Aye Mane Floral</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243cc37d988.jpg?v=1797536974&width=700" alt="Front of the LEO Memphis crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243cc37ca31.jpg?v=1797536974&width=300" alt="Back of the LEO Memphis crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>LEO Memphis</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243c9f02841.jpg?v=1797536939&width=700" alt="Front of the Baton Rouge crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243c9f0153e.jpg?v=1797536939&width=300" alt="Back of the Baton Rouge crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Baton Rouge</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243df8e6996.jpg?v=1797537284&width=700" alt="Front of the OTMC Character crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243df8e5275.jpg?v=1797537284&width=300" alt="Back of the OTMC Character crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>OTMC Character</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243e2ecd413.jpg?v=1797537342&width=700" alt="Front of the Lost On Purpose crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243e2ec9c51.jpg?v=1797537342&width=300" alt="Back of the Lost On Purpose crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>Lost On Purpose</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243dc6ddc20.jpg?v=1797537231&width=700" alt="Front of the OTMC Santa Christmas crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243dc6dad5c.jpg?v=1797537232&width=300" alt="Back of the OTMC Santa Christmas crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>OTMC Santa Christmas</b><span class="price">$49.99</span></span>
-  <span class="meta">Black &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
-<a class="card" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-crewneck-sweatshirt" target="_blank" rel="noopener">
-  <span class="pic"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-bone-front-6b243d83c109b.jpg?v=1797537165&width=700" alt="Front of the OTMC Mrs. Claus Christmas crewneck sweatshirt in bone, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-bone-back-6b243d83bfcff.jpg?v=1797537165&width=300" alt="Back of the OTMC Mrs. Claus Christmas crewneck sweatshirt in bone, computer preview" width="300" height="300" loading="lazy"></span>
-  <span class="row"><b>OTMC Mrs. Claus Christmas</b><span class="price">$49.99</span></span>
-  <span class="meta">Bone &middot; Sizes S to 3XL</span>
-  <span class="btn">Choose size</span>
-</a>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/mg-built-different-hoodie-blue" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-pullover-hoodie-black-front-6b2588a3cbd19.jpg?v=1797621945&width=700" alt="Front of the MG Built Different Hoodie (Blue), computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/mg-built-different-hoodie-blue" target="_blank" rel="noopener">MG Built Different Hoodie (Blue)</a></h3><p class="price">$64.99</p><p class="meta">Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/mg-built-different-hoodie-blue" target="_blank" rel="noopener" aria-label="Shop now: MG Built Different Hoodie (Blue)">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/mg-built-different-sweatpants-blue" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-fleece-sweatpants-black-front-6b25884de899e.jpg?v=1797621856&width=700" alt="Front of the MG Built Different Sweatpants (Blue), computer preview" width="700" height="700" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/mg-built-different-sweatpants-blue" target="_blank" rel="noopener">MG Built Different Sweatpants (Blue)</a></h3><p class="price">$54.99</p><p class="meta">Sizes XS to 2XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/mg-built-different-sweatpants-blue" target="_blank" rel="noopener" aria-label="Shop now: MG Built Different Sweatpants (Blue)">Shop now</a>
+</article>
 </div></section>
-<section id="info"><h2>Good to <span>know</span></h2>
+<section id="tees"><div class="shead"><h2>The <span>T-shirts</span></h2><span class="count">10 items</span></div>
+<p class="sub">$34.99 each in every size from S to 4XL &middot; the same designs as the hoodies, printed on the front and back. Made to order, with delivery time and shipping shown at checkout.</p>
+<div class="grid">
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243e4a3408f.jpg?v=1797537365&width=700" alt="Front of the Off The Map Gamer T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243e4a35bb3.jpg?v=1797537365&width=300" alt="Back of the Off The Map Gamer T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-t-shirt" target="_blank" rel="noopener">Off The Map Gamer</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: Off The Map Gamer">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-black" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243d12daafe.jpg?v=1797537052&width=700" alt="Front of the Rose &amp; Thorn T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243d12db5db.jpg?v=1797537052&width=300" alt="Back of the Rose &amp; Thorn T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-black" target="_blank" rel="noopener">Rose &amp; Thorn</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-black" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-white" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-white-front-6b243cd80a558.jpg?v=1797536993&width=700" alt="Front of the Rose &amp; Thorn T-shirt in white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-white-back-6b243cd80ae51.jpg?v=1797536993&width=300" alt="Back of the Rose &amp; Thorn T-shirt in white, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-white" target="_blank" rel="noopener">Rose &amp; Thorn</a></h3><p class="price">$34.99</p><p class="meta">White &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-t-shirt-white" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243c1e1c95d.jpg?v=1797536809&width=700" alt="Front of the Aye Mane Floral T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243c1e1d064.jpg?v=1797536809&width=300" alt="Back of the Aye Mane Floral T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-t-shirt" target="_blank" rel="noopener">Aye Mane Floral</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: Aye Mane Floral">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243cb0e229a.jpg?v=1797536956&width=700" alt="Front of the LEO Memphis T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243cb0e3dda.jpg?v=1797536956&width=300" alt="Back of the LEO Memphis T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-t-shirt" target="_blank" rel="noopener">LEO Memphis</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: LEO Memphis">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243c8374bd2.jpg?v=1797536931&width=700" alt="Front of the Baton Rouge T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243c8375451.jpg?v=1797536931&width=300" alt="Back of the Baton Rouge T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-t-shirt" target="_blank" rel="noopener">Baton Rouge</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: Baton Rouge">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243de0591d1.jpg?v=1797537263&width=700" alt="Front of the OTMC Character T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243de059f40.jpg?v=1797537263&width=300" alt="Back of the OTMC Character T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-t-shirt" target="_blank" rel="noopener">OTMC Character</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: OTMC Character">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243e14d6236.jpg?v=1797537333&width=700" alt="Front of the Lost On Purpose T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243e14d7bac.jpg?v=1797537333&width=300" alt="Back of the Lost On Purpose T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-t-shirt" target="_blank" rel="noopener">Lost On Purpose</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: Lost On Purpose">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-front-6b243dacef2a0.jpg?v=1797537220&width=700" alt="Front of the OTMC Santa Christmas T-shirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-black-back-6b243dacf0d23.jpg?v=1797537220&width=300" alt="Back of the OTMC Santa Christmas T-shirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-t-shirt" target="_blank" rel="noopener">OTMC Santa Christmas</a></h3><p class="price">$34.99</p><p class="meta">Black &middot; Sizes S to 4XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: OTMC Santa Christmas">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-t-shirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-vintage-white-front-6b243d49c4c8c.jpg?v=1797537125&width=700" alt="Front of the OTMC Mrs. Claus Christmas T-shirt in vintage white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/mens-box-tee-vintage-white-back-6b243d49c533d.jpg?v=1797537125&width=300" alt="Back of the OTMC Mrs. Claus Christmas T-shirt in vintage white, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-t-shirt" target="_blank" rel="noopener">OTMC Mrs. Claus Christmas</a></h3><p class="price">$34.99</p><p class="meta">Vintage white &middot; Sizes S to 4XL (XL sold out)</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-t-shirt" target="_blank" rel="noopener" aria-label="Shop now: OTMC Mrs. Claus Christmas">Shop now</a>
+</article>
+</div></section>
+<section id="crewnecks"><div class="shead"><h2>The <span>Crewnecks</span></h2><span class="count">10 items</span></div>
+<p class="sub">$49.99 each in every size from S to 3XL &middot; the same designs as the hoodies, printed on the front and back, no hood. Made to order, with delivery time and shipping shown at checkout.</p>
+<div class="grid">
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243e6454eab.jpg?v=1797537390&width=700" alt="Front of the Off The Map Gamer crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243e6453794.jpg?v=1797537389&width=300" alt="Back of the Off The Map Gamer crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-crewneck-sweatshirt" target="_blank" rel="noopener">Off The Map Gamer</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: Off The Map Gamer">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-black" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243d31ea750.jpg?v=1797537083&width=700" alt="Front of the Rose &amp; Thorn crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243d31e70b9.jpg?v=1797537083&width=300" alt="Back of the Rose &amp; Thorn crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-black" target="_blank" rel="noopener">Rose &amp; Thorn</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-black" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-white" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-white-front-6b243ceb40b6c.jpg?v=1797537014&width=700" alt="Front of the Rose &amp; Thorn crewneck sweatshirt in white, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-white-back-6b243ceb3d4f0.jpg?v=1797537014&width=300" alt="Back of the Rose &amp; Thorn crewneck sweatshirt in white, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-white" target="_blank" rel="noopener">Rose &amp; Thorn</a></h3><p class="price">$49.99</p><p class="meta">White &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-crewneck-sweatshirt-white" target="_blank" rel="noopener" aria-label="Shop now: Rose &amp; Thorn">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243c5f811f2.jpg?v=1797536873&width=700" alt="Front of the Aye Mane Floral crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243c5f7ffcb.jpg?v=1797536873&width=300" alt="Back of the Aye Mane Floral crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-crewneck-sweatshirt" target="_blank" rel="noopener">Aye Mane Floral</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-aye-mane-floral-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: Aye Mane Floral">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243cc37d988.jpg?v=1797536974&width=700" alt="Front of the LEO Memphis crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243cc37ca31.jpg?v=1797536974&width=300" alt="Back of the LEO Memphis crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-crewneck-sweatshirt" target="_blank" rel="noopener">LEO Memphis</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: LEO Memphis">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243c9f02841.jpg?v=1797536939&width=700" alt="Front of the Baton Rouge crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243c9f0153e.jpg?v=1797536939&width=300" alt="Back of the Baton Rouge crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-crewneck-sweatshirt" target="_blank" rel="noopener">Baton Rouge</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: Baton Rouge">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243df8e6996.jpg?v=1797537284&width=700" alt="Front of the OTMC Character crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243df8e5275.jpg?v=1797537284&width=300" alt="Back of the OTMC Character crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-crewneck-sweatshirt" target="_blank" rel="noopener">OTMC Character</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: OTMC Character">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243e2ecd413.jpg?v=1797537342&width=700" alt="Front of the Lost On Purpose crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243e2ec9c51.jpg?v=1797537342&width=300" alt="Back of the Lost On Purpose crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-crewneck-sweatshirt" target="_blank" rel="noopener">Lost On Purpose</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: Lost On Purpose">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-front-6b243dc6ddc20.jpg?v=1797537231&width=700" alt="Front of the OTMC Santa Christmas crewneck sweatshirt in black, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-black-back-6b243dc6dad5c.jpg?v=1797537232&width=300" alt="Back of the OTMC Santa Christmas crewneck sweatshirt in black, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-crewneck-sweatshirt" target="_blank" rel="noopener">OTMC Santa Christmas</a></h3><p class="price">$49.99</p><p class="meta">Black &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: OTMC Santa Christmas">Shop now</a>
+</article>
+<article class="card">
+  <a class="pic" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-crewneck-sweatshirt" target="_blank" rel="noopener" tabindex="-1"><img class="main" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-bone-front-6b243d83c109b.jpg?v=1797537165&width=700" alt="Front of the OTMC Mrs. Claus Christmas crewneck sweatshirt in bone, computer preview" width="700" height="700" loading="lazy"><img class="inset" src="https://cdn.shopify.com/s/files/1/0846/0664/8539/files/unisex-premium-sweatshirt-bone-back-6b243d83bfcff.jpg?v=1797537165&width=300" alt="Back of the OTMC Mrs. Claus Christmas crewneck sweatshirt in bone, computer preview" width="300" height="300" loading="lazy"></a>
+  <div class="info"><h3 class="ttl"><a href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-crewneck-sweatshirt" target="_blank" rel="noopener">OTMC Mrs. Claus Christmas</a></h3><p class="price">$49.99</p><p class="meta">Bone &middot; Sizes S to 3XL</p></div>
+  <a class="btn" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-crewneck-sweatshirt" target="_blank" rel="noopener" aria-label="Shop now: OTMC Mrs. Claus Christmas">Shop now</a>
+</article>
+</div></section>
+<section id="info"><div class="shead"><h2>Sizing &amp; <span>shipping</span></h2></div>
+<div class="sizes"><table><caption>Sizes offered</caption><thead><tr><th scope="col">Item</th><th scope="col">Sizes</th></tr></thead><tbody><tr><th scope="row">Hoodies</th><td>S to 3XL</td></tr><tr><th scope="row">Sweatpants</th><td>XS to 2XL</td></tr><tr><th scope="row">T-shirts</th><td>S to 4XL</td></tr><tr><th scope="row">Crewnecks</th><td>S to 3XL</td></tr></tbody></table>
+<p class="fine2">Shipping cost, available countries and estimated delivery are shown at checkout. Estimates are not guarantees.</p></div>
 <div class="facts">
 <div><h3>Made to order</h3><p>Each item is printed after you order, usually a few business days before it ships. Delivery time and shipping cost are shown at checkout.</p></div>
 <div><h3>Sizing</h3><p>The classic hoodies run small: order one size up. Check the size details on the product page before you buy.</p></div>
@@ -292,7 +393,12 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 <div><h3>Checkout</h3><p>Orders are placed and paid for through our store, Hearth &amp; Ledger, so that name appears at checkout and on your receipt. Pictures are computer previews, so the print may differ slightly.</p></div>
 </div></section>
 </main>
-<footer>&copy; 2026 Off The Map<br><a href="policies.html">Shop policies</a><a href="https://wca8rf-0d.myshopify.com/pages/contact" target="_blank" rel="noopener">Contact</a></footer>
+<footer><div class="wrap"><div class="fcols">
+<div class="fbrand"><b class="logo2">OFF THE MAP</b><p>Streetwear for places you can&#39;t find. Made to order, printed and shipped by Printful.</p></div>
+<div><h4>Shop</h4><a href="#new">Hoodies</a><a href="#sweatpants">Sweatpants</a><a href="#mg">MG Collection</a><a href="#tees">T-shirts</a><a href="#crewnecks">Crewnecks</a><a href="#colors">Colors</a></div>
+<div><h4>Help</h4><a href="#info">Sizing &amp; shipping</a><a href="policies.html#refunds">Refunds and returns</a><a href="policies.html#shipping">Shipping</a><a href="https://wca8rf-0d.myshopify.com/pages/contact" target="_blank" rel="noopener">Contact</a></div>
+<div><h4>Policies</h4><a href="policies.html">Shop policies</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a></div>
+</div><p class="legal">&copy; 2026 Off The Map. Orders are placed and paid for through our store, Hearth &amp; Ledger, on Shopify.</p></div></footer>
 <script>
 (function(){
   var cards=document.querySelectorAll('#new .card,#classics .card'),slices=document.querySelectorAll('#wheel .slice');
