@@ -54,14 +54,17 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 /* recolor studio */
 #studio{text-align:center}
 #studio .stage{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:760px;margin:0 auto 16px}
-#studio canvas{width:100%;height:auto;background:#fff;border-radius:10px;display:block}
+#studio canvas{width:100%;height:auto;background:#dcdce0;border-radius:10px;display:block}
 #studio .tabs{display:flex;gap:8px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
-#studio .tabs button{font:700 .95rem Impact,"Segoe UI",sans-serif;letter-spacing:.04em;background:#1a1a1a;color:#fff;border:2px solid #333;border-radius:999px;padding:8px 16px;cursor:pointer}
+#studio .tabs button{font:700 .85rem Impact,"Segoe UI",sans-serif;letter-spacing:.04em;background:#1a1a1a;color:#fff;border:2px solid #333;border-radius:999px;padding:7px 13px;cursor:pointer}
 #studio .tabs button[aria-pressed=true]{background:#d11a2a;border-color:#d11a2a}
 #ring{position:relative;width:min(100%,300px);aspect-ratio:1;margin:0 auto 10px}
 #ring button{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;border:3px solid #0b0b0b;cursor:pointer;transform:translate(-50%,-50%);padding:0}
 #ring button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 3px #d11a2a}
 #ring button:focus-visible{outline:3px solid #ffd54a}
+#ring button.na{cursor:not-allowed;opacity:.38;border-color:#444}
+#ring button.na::after{content:"";position:absolute;inset:-2px;border-radius:50%;background:linear-gradient(135deg,transparent 45%,#fff 45%,#fff 55%,transparent 55%)}
+#studio .cnote{font-size:.85rem;color:#ffd0d4;max-width:520px;margin:4px auto 6px;min-height:1.2em}
 #ring .mid{position:absolute;inset:30%;display:flex;align-items:center;justify-content:center;font:700 1.05rem Impact,"Segoe UI",sans-serif;letter-spacing:.05em;color:#fff;text-align:center}
 #studio .fine{font-size:.82rem;opacity:.7;max-width:520px;margin:6px auto 0}
 @media (max-width:520px){#studio .stage{grid-template-columns:1fr}}
@@ -125,11 +128,12 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 </svg></section>
 <section id="studio"><h2>Change the <span>hoodie color</span></h2>
 <p class="sub">Same design, your color. Spin the wheel and watch it change.</p>
-<div class="tabs" id="dtabs"><button type="button" data-d="rt" aria-pressed="true">Rose &amp; Thorn</button></div>
+<div class="tabs" id="dtabs"><button type="button" data-d="santa" aria-pressed="true">Santa</button><button type="button" data-d="mrs" aria-pressed="false">Mrs. Claus</button><button type="button" data-d="gamer" aria-pressed="false">Gamer</button><button type="button" data-d="rtb" aria-pressed="false">Rose &amp; Thorn Black</button><button type="button" data-d="rtw" aria-pressed="false">Rose &amp; Thorn White</button><button type="button" data-d="char" aria-pressed="false">Character</button><button type="button" data-d="lop" aria-pressed="false">Lost On Purpose</button><button type="button" data-d="leo" aria-pressed="false">LEO Memphis</button><button type="button" data-d="br" aria-pressed="false">Baton Rouge</button></div>
 <div class="stage"><canvas id="cf" role="img" width="760" height="760" aria-label="Hoodie front in the chosen color"></canvas><canvas id="cb" role="img" width="760" height="760" aria-label="Hoodie back in the chosen color"></canvas></div>
 <div id="ring" role="group" aria-label="Hoodie color wheel"><div class="mid" id="cname">Black</div></div>
-<p class="fine">Color preview only. Black is what is listed in the store right now; the design stays exactly the same.</p>
-<a class="btn" id="shopit" href="https://wca8rf-0d.myshopify.com/collections/off-the-map-hoodies" target="_blank" rel="noopener">Shop this design</a></section>
+<p class="cnote" id="cnote" aria-live="polite" hidden></p>
+<p class="fine">Color preview only. The design, logo and print never change, only the hoodie. Check each hoodie's page for the colors it is sold in.</p>
+<a class="btn" id="shopit" href="https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie" target="_blank" rel="noopener">Shop this design</a></section>
 <section id="classics"><h2>The <span>classics</span></h2>
 <p class="sub">Starting at $55 for sizes up to L, $65 for XL and up (a few start at $59.50) &middot; cotton blend with the design on the back. These run small, so order one size up.</p>
 <div class="grid">
@@ -313,50 +317,73 @@ footer{margin-top:72px;border-top:1px solid #262626;padding:30px 20px;text-align
 </script>
 
 <script>
+/* studio */
 (function(){
   var COLS=[["Black",[23,23,26]],["Charcoal",[74,74,79]],["Gray",[150,150,156]],["White",[245,245,245]],["Bone",[237,226,203]],["Khaki",[195,154,107]],["Orange",[222,110,40]],["Red",[190,30,40]],["Maroon",[125,42,69]],["Purple",[96,52,140]],["Royal",[40,80,190]],["Navy",[35,44,71]],["Forest",[34,90,58]]];
-  var LINKS={rt:"https://wca8rf-0d.myshopify.com/collections/off-the-map-hoodies"};
-  var imgs={},cur=COLS[0][1],design='rt';
-  var cf=document.getElementById('cf'),cb=document.getElementById('cb'),ring=document.getElementById('ring');
-  function paint(cv,img){
-    var x=cv.getContext('2d');x.drawImage(img,0,0,cv.width,cv.height);
-    var d=x.getImageData(0,0,cv.width,cv.height),p=d.data,t=cur,black=t[0]+t[1]+t[2]<100,BG=(t[0]+t[1]+t[2]>560)?222:255;
-    if(black){return}
-    if(BG!==255){ // flood the outer white backdrop to light gray, leaving white print alone
-      var W=cv.width,H=cv.height,seen=new Uint8Array(W*H),st=[0,W-1,(H-1)*W,H*W-1];
-      while(st.length){var q=st.pop();if(q<0||q>=W*H||seen[q])continue;var o=q*4;
-        if(p[o]<246||p[o+1]<246||p[o+2]<246)continue;seen[q]=1;p[o]=p[o+1]=p[o+2]=BG;
-        var cx=q%W;st.push(q-W,q+W);if(cx>0)st.push(q-1);if(cx<W-1)st.push(q+1)}
-    }
-    for(var i=0;i<p.length;i+=4){
-      var r=p[i],g=p[i+1],b=p[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
-      if(mx-mn>28)continue;               // colored print stays
-      var y=(r+g+b)/3,a=1-y/255;          // how much hoodie covers this pixel
-      if(y>170)continue;
-      var shade=0.72+Math.min(1,y/30)*0.5;
-      if(y>60)shade=1.22-(y-60)/110*0.5;
-      var k=Math.min(1,a*1.15);
-      p[i]=BG*(1-k)+Math.min(255,t[0]*shade)*k;
-      p[i+1]=BG*(1-k)+Math.min(255,t[1]*shade)*k;
-      p[i+2]=BG*(1-k)+Math.min(255,t[2]*shade)*k;
-    }
-    x.putImageData(d,0,0);
+  /* DES: per design - shop link, default colour, garment (m = premium pullover, hb = heavy blend), print overlay [file,x,y] for front/back, colours the print cannot be seen on */
+  var DES={"santa":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-santa-christmas-hoodie","c":"Black","g":"m","f":["p-santa-f.png",280,176],"b":["p-santa-b.png",237,232],"off":["Bone","Red","Royal","White"],"note":"Not offered for this design: White and Bone (white print would disappear); Red and Royal (red print would disappear)."},"mrs":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-mrs-claus-christmas-hoodie","c":"Bone","g":"m","f":["p-mrs-f.png",280,180],"b":["p-mrs-b.png",237,232],"off":["Black","Navy","Red"],"note":"Not offered for this design: Red (red print would disappear); Black and Navy (black print would disappear)."},"gamer":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-gamer-hoodie","c":"Black","g":"m","f":["p-gamer-f.png",404,140],"b":["p-gamer-b.png",248,224],"off":["Bone","White"],"note":"Not offered for this design: White and Bone (white print would disappear)."},"rtb":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-black","c":"Black","g":"m","f":["p-rtb-f.png",286,143],"b":["p-rtb-b.png",268,256],"off":["Bone","Red","White"],"note":"Not offered for this design: White and Bone (white print would disappear); Red (red print would disappear)."},"rtw":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-rose-thorn-hoodie-white","c":"White","g":"m","f":["p-rtw-f.png",285,143],"b":["p-rtw-b.png",268,256],"off":["Black","Red"],"note":"Not offered for this design: Black (black print would disappear); Red (red print would disappear)."},"char":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-otmc-character-hoodie","c":"Black","g":"m","f":["p-char-f.png",324,140],"b":["p-char-b.png",268,256],"off":["Bone","Red"],"note":"Not offered for this design: Bone (white print would disappear); Red (red print would disappear)."},"lop":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-lost-on-purpose-hoodie","c":"Black","g":"m","f":["p-lop-f.png",288,163],"b":["p-lop-b.png",244,231],"off":["Gray","Orange"],"note":"Not offered for this design: Gray and Orange (orange print would disappear)."},"leo":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-leo-memphis-hoodie","c":"Black","g":"hb","f":["p-leo-f.png",470,166],"b":["p-leo-b.png",246,208],"off":["Charcoal","Forest","Maroon","Purple","Red","Royal"],"note":"Not offered for this design: Charcoal, Maroon, Purple, Royal and Forest (dark print would disappear); Red (red print would disappear)."},"br":{"u":"https://wca8rf-0d.myshopify.com/products/off-the-map-baton-rouge-hoodie","c":"Black","g":"hb","f":["p-br-f.png",464,167],"b":["p-br-b.png",252,205],"off":["Bone","White"],"note":"Not offered for this design: White and Bone (white print would disappear)."}}, HW=[["hw-m-0.png",325,73],["hw-m-1.png",414,74]], N=760, KS=0.38, SHADOW=0.30;
+  var cur=COLS[0],design='santa',gen=0,imgs={},gdata={};
+  var cf=document.getElementById('cf'),cb=document.getElementById('cb'),ring=document.getElementById('ring'),note=document.getElementById('cnote');
+  function colorByName(n){for(var i=0;i<COLS.length;i++)if(COLS[i][0]===n)return COLS[i]}
+  function img(src,cb){var e=imgs[src];if(e&&e.complete&&e.naturalWidth)return cb(e);if(!e){e=imgs[src]=new Image();e.src='wheel/'+src}
+    var f=function(){cb(e)};e.addEventListener('load',f,{once:true});if(e.complete&&e.naturalWidth)f()}
+  /* neutral studio backdrop: same for every colour */
+  var BD=(function(){var c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d');
+    var g=x.createRadialGradient(N*.5,N*.45,0,N*.5,N*.45,N*.75);g.addColorStop(0,'rgb(228,228,232)');g.addColorStop(1,'rgb(200,200,207)');
+    x.fillStyle=g;x.fillRect(0,0,N,N);return x.getImageData(0,0,N,N).data})();
+  /* garment layer: R = fabric shading (x100), G = edge-smoothed garment coverage, B = ground shadow */
+  function garment(key,done){
+    if(gdata[key])return done(gdata[key]);
+    img(key+'.png',function(e){var c=document.createElement('canvas');c.width=c.height=N;var x=c.getContext('2d');x.drawImage(e,0,0);gdata[key]=x.getImageData(0,0,N,N).data;done(gdata[key])})}
+  function lut(T){var L=new Float32Array(768),c,u,s,v;
+    for(c=0;c<256;c++){s=1+(c/100-1)*KS;for(u=0;u<3;u++){v=T[u]*s;if(v>=215)v=215+40*Math.tanh((v-215)/40);L[c*3+u]=v}}return L}
+  function paint(cv,g,T,list){
+    var x=cv.getContext('2d'),o=x.createImageData(N,N),q=o.data,L=lut(T),n=N*N,i,j,a,s,b,u,v;
+    for(i=0;i<n;i++){j=i*4;a=g[j+1]/255;s=1-g[j+2]/255*SHADOW;q[j+3]=255;
+      for(u=0;u<3;u++){v=L[g[j]*3+u]*a+BD[j+u]*s*(1-a);q[j+u]=v+.5}}
+    x.putImageData(o,0,0);
+    list.forEach(function(p){if(p.e)x.drawImage(p.e,p[1],p[2])});
   }
-  function draw(){if(imgs[design+'f']&&imgs[design+'b']){paint(cf,imgs[design+'f']);paint(cb,imgs[design+'b'])}}
-  function load(n,cb2){if(imgs[n])return cb2();var i=new Image();i.onload=function(){imgs[n]=i;cb2()};i.src='wheel/'+(n.slice(0,2)+'-'+n[2])+'.jpg'}
-  function show(){load(design+'f',function(){load(design+'b',draw)})}
+  function view(side,done){
+    var d=DES[design],key='g-'+d.g+'-'+side,p=d[side],list=[],left=1+(side==='f'?HW.length:0)+1,gd;
+    function fin(){if(--left)return;done(gd,list)}
+    garment(key,function(g){gd=g;fin()});
+    img(p[0],function(e){list.push({e:e,1:p[1],2:p[2],z:1});fin()});
+    if(side==='f')HW.forEach(function(h){img(h[0],function(e){list.push({e:e,1:h[1],2:h[2],z:0});fin()})});
+  }
+  function draw(){
+    var my=++gen,t=cur[1],d=DES[design];
+    ['f','b'].forEach(function(side){view(side,function(g,list){if(my!==gen)return;
+      /* order: shaded hardware first, then the print on top */
+      list.sort(function(a,b){return a.z-b.z});
+      paint(side==='f'?cf:cb,g,t,list)})});
+    cf.setAttribute('aria-label',(side0(d))+' hoodie front in '+cur[0]);cb.setAttribute('aria-label',side0(d)+' hoodie back in '+cur[0]);
+  }
+  function side0(d){return document.querySelector('#dtabs button[aria-pressed=true]').textContent}
+  var swatches=[];
   COLS.forEach(function(c,n){
     var a=n/COLS.length*Math.PI*2-Math.PI/2,bt=document.createElement('button');
     bt.type='button';bt.style.left=(50+40*Math.cos(a))+'%';bt.style.top=(50+40*Math.sin(a))+'%';
-    bt.style.background='rgb('+c[1].join(',')+')';bt.setAttribute('aria-label',c[0]);bt.setAttribute('aria-pressed',String(n===0));
-    bt.onclick=function(){cur=c[1];document.getElementById('cname').textContent=c[0];
-      ring.querySelectorAll('button').forEach(function(o){o.setAttribute('aria-pressed','false')});bt.setAttribute('aria-pressed','true');draw()};
-    ring.appendChild(bt);
+    bt.style.background='rgb('+c[1].join(',')+')';bt.dataset.c=c[0];bt.setAttribute('aria-label',c[0]);bt.title=c[0];bt.setAttribute('aria-pressed','false');
+    bt.onclick=function(){if(bt.disabled)return;setColor(c)};
+    ring.appendChild(bt);swatches.push(bt);
   });
+  function applyAvail(){
+    var off=DES[design].off;
+    swatches.forEach(function(b){var no=off.indexOf(b.dataset.c)>=0;b.disabled=no;b.classList.toggle('na',no);
+      b.setAttribute('aria-label',no?b.dataset.c+' - Design not available in this color':b.dataset.c);b.title=no?'Design not available in this color':b.dataset.c});
+    note.textContent=DES[design].note||'';note.hidden=!DES[design].note;
+  }
+  function setColor(c){
+    cur=c;document.getElementById('cname').textContent=c[0];
+    swatches.forEach(function(o){o.setAttribute('aria-pressed',String(o.dataset.c===c[0]))});draw();
+  }
   document.querySelectorAll('#dtabs button').forEach(function(b){b.onclick=function(){
     design=b.dataset.d;document.querySelectorAll('#dtabs button').forEach(function(o){o.setAttribute('aria-pressed',String(o===b))});
-    document.getElementById('shopit').href=LINKS[design];show()}});
-  show();
+    document.getElementById('shopit').href=DES[design].u;applyAvail();setColor(colorByName(DES[design].c))}});
+  applyAvail();setColor(COLS[0]);
+  window.__otm={paint:paint,DES:DES,get cur(){return cur},get ready(){return gen}};
 })();
+
 </script>
 </body></html>
